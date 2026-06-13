@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دبیرستان بحرالعلوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2e4a;
+    --navy-light: #2a4268;
+    --gold: #c8a84b;
+    --gold-light: #e0c46a;
+    --cream: #f7f4ef;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --gray-light: #e5e7eb;
+    --green: #16a34a;
+    --red: #dc2626;
+    --text: #1f2937;
+    --shadow: 0 4px 24px rgba(26,46,74,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    direction: rtl;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+  .logo-text h1 {
+    color: var(--white);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .logo-text span {
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+  nav { display: flex; gap: 8px; align-items: center; }
+  nav a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 7px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  nav a:hover { color: var(--gold); background: rgba(255,255,255,0.07); }
+  nav a.active { color: var(--gold); }
+  .btn-register-nav {
+    background: var(--gold);
+    color: var(--navy) !important;
+    font-weight: 600;
+    padding: 8px 18px !important;
+    border-radius: 8px !important;
+  }
+  .btn-register-nav:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* ===== SECTIONS ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: white;
+    padding: 80px 24px 90px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,168,75,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h2 {
+    font-size: 2.4rem;
+    font-weight: 900;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h2 span { color: var(--gold); }
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 580px;
+    margin: 0 auto 36px;
+    line-height: 1.8;
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,168,75,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ===== STATS ===== */
+  .stats {
+    background: white;
+    padding: 36px 24px;
+    box-shadow: var(--shadow);
+  }
+  .stats-inner {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    text-align: center;
+  }
+  .stat-item {
+    padding: 16px;
+    border-left: 1px solid var(--gray-light);
+  }
+  .stat-item:last-child { border-left: none; }
+  .stat-num { font-size: 2rem; font-weight: 900; color: var(--navy); }
+  .stat-label { font-size: 0.82rem; color: var(--gray); margin-top: 4px; }
+
+  /* ===== SECTIONS CONTENT ===== */
+  .section {
+    max-width: 1000px;
+    margin: 64px auto;
+    padding: 0 24px;
+  }
+  .section-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .section-title h3 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .section-title p { color: var(--gray); font-size: 0.95rem; }
+  .gold-line {
+    width: 48px; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin: 12px auto 0;
+  }
+
+  /* ===== CARDS ===== */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--gold);
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card-icon { font-size: 2.2rem; margin-bottom: 14px; }
+  .card h4 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+  /* ===== GRADES TABLE ===== */
+  .grades-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grade-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border: 1px solid var(--gray-light);
+    transition: all 0.2s;
+  }
+  .grade-card:hover { border-color: var(--gold); box-shadow: 0 6px 28px rgba(26,46,74,0.14); }
+  .grade-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .grade-card h4 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .grade-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+  .fields { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; justify-content: center; }
+  .field-tag {
+    background: var(--cream);
+    color: var(--navy);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    border: 1px solid var(--gold);
+  }
+
+  /* ===== REGISTRATION FORM ===== */
+  .reg-page {
+    max-width: 780px;
+    margin: 48px auto;
+    padding: 0 24px 60px;
+  }
+  .reg-header {
+    background: var(--navy);
+    color: white;
+    border-radius: 16px 16px 0 0;
+    padding: 32px 36px;
+    text-align: center;
+  }
+  .reg-header h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+  .reg-header p { opacity: 0.75; font-size: 0.9rem; }
+  .reg-body {
+    background: white;
+    border-radius: 0 0 16px 16px;
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    align-items: center;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 20px; right: 20px; left: 20px;
+    height: 2px;
+    background: var(--gray-light);
+    z-index: 0;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+  .step-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--gray-light);
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+    border: 3px solid white;
+  }
+  .step.active .step-circle { background: var(--navy); color: white; }
+  .step.done .step-circle { background: var(--green); color: white; }
+  .step-label { font-size: 0.75rem; color: var(--gray); text-align: center; }
+  .step.active .step-label { color: var(--navy); font-weight: 600; }
+
+  /* Form */
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.87rem; font-weight: 600; color: var(--navy); }
+  label .req { color: var(--red); margin-right: 2px; }
+  input, select, textarea {
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-light);
+    border-radius: 9px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: border-color 0.2s;
+    background: white;
+    direction: rtl;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+  }
+  input.error, select.error { border-color: var(--red); }
+  .err-msg { font-size: 0.75rem; color: var(--red); display: none; }
+  .err-msg.show { display: block; }
+  textarea { resize: vertical; min-height: 90px; }
+
+  /* File upload */
+  .file-upload {
+    border: 2px dashed var(--gray-light);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .file-upload:hover { border-color: var(--navy); background: var(--cream); }
+  .file-upload input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+    border: none; padding: 0;
+  }
+  .file-upload-icon { font-size: 2.2rem; margin-bottom: 8px; }
+  .file-upload p { font-size: 0.85rem; color: var(--gray); }
+  .file-upload span { font-size: 0.78rem; color: var(--gold); }
+  .file-preview { display: none; }
+  .file-preview img { width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 3px solid var(--gold); }
+
+  /* Form nav */
+  .form-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray-light);
+  }
+  .btn-next {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 9px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-next:hover { background: var(--navy-light); }
+  .btn-back {
+    background: transparent;
+    color: var(--gray);
+    border: 1.5px solid var(--gray-light);
+    padding: 11px 24px;
+    border-radius: 9px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-submit {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 13px 36px;
+    border-radius: 9px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-submit:hover { background: #15803d; }
+
+  /* Summary */
+  .summary-box {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .summary-box h4 { font-size: 0.95rem; color: var(--navy); font-weight: 700; margin-bottom: 16px; border-bottom: 1px solid var(--gray-light); padding-bottom: 10px; }
+  .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.88rem; }
+  .summary-row span:first-child { color: var(--gray); }
+  .summary-row span:last-child { font-weight: 600; color: var(--text); }
+
+  /* Success */
+  .success-box {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .success-icon { font-size: 5rem; margin-bottom: 20px; }
+  .success-box h3 { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+  .success-box p { color: var(--gray); font-size: 0.9rem; margin-bottom: 24px; line-height: 1.7; }
+  .tracking-code {
+    background: var(--cream);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px 28px;
+    display: inline-block;
+    margin-bottom: 28px;
+  }
+  .tracking-code span { display: block; font-size: 0.78rem; color: var(--gray); margin-bottom: 4px; }
+  .tracking-code strong { font-size: 1.6rem; color: var(--navy); letter-spacing: 2px; }
+
+  /* ===== ADMIN PANEL ===== */
+  .admin-page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px 60px;
+  }
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .admin-header h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy); }
+  .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .admin-stat {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    border-right: 4px solid var(--gold);
+  }
+  .admin-stat .num { font-size: 1.8rem; font-weight: 900; color: var(--navy); }
+  .admin-stat .lbl { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+  .search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .search-bar input {
+    flex: 1;
+    min-width: 200px;
+  }
+  .search-bar select { width: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 0.85rem;
+  }
+  thead { background: var(--navy); }
+  th {
+    color: white;
+    padding: 13px 16px;
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--gray-light); color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--cream); }
+  .badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-green { background: #dcfce7; color: var(--green); }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .btn-view {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .btn-del {
+    background: #fee2e2;
+    color: var(--red);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.78rem;
+    cursor: pointer;
+    margin-right: 4px;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    direction: rtl;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .modal-header h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+  .modal-close {
+    background: var(--gray-light);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--gray-light); font-size: 0.88rem; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .key { color: var(--gray); }
+  .detail-row .val { font-weight: 600; color: var(--text); }
+  .modal-photo { text-align: center; margin-bottom: 18px; }
+  .modal-photo img { width: 90px; height: 90px; object-fit: cover; border-radius: 50%; border: 3px solid var(--gold); }
+  .no-photo { width: 90px; height: 90px; border-radius: 50%; background: var(--cream); border: 2px dashed var(--gray-light); display: flex; align-items: center; justify-content: center; margin: auto; font-size: 2.5rem; }
+
+  /* Admin login */
+  .admin-login {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 0 24px;
+  }
+  .login-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px 36px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .login-card h2 { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .login-card p { color: var(--gray); font-size: 0.87rem; margin-bottom: 28px; }
+  .login-form { text-align: right; }
+  .login-form .form-group { margin-bottom: 16px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 0.83rem;
+    margin-top: 40px;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--navy);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 9999;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--green); }
+  .toast.error { background: var(--red); }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .cards { grid-template-columns: 1fr; }
+    .grades-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    nav { display: none; }
+    .hero h2 { font-size: 1.65rem; }
+    .admin-stats { grid-template-columns: repeat(2, 1fr); }
+    table { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-text">
+        <h1>دبیرستان بحرالعلوم</h1>
+        <span>مرکز آموزشی | تهران</span>
+      </div>
+    </div>
+    <nav>
+      <a onclick="showPage('home')">صفحه اصلی</a>
+      <a onclick="showPage('about')">درباره ما</a>
+      <a onclick="showPage('grades')">مقاطع تحصیلی</a>
+      <a onclick="showPage('register')" class="btn-register-nav">پیش‌ثبت‌نام</a>
+      <a onclick="showPage('adminLogin')" style="font-size:0.78rem;opacity:0.5">مدیریت</a>
+    </nav>
+  </div>
+</header>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h2>خوش‌آمدید به <span>بحرالعلوم</span></h2>
+    <p>دبیرستانی با سابقه‌ای درخشان در پرورش نسل آینده‌ساز — همه مقاطع، تمام رشته‌ها، با بهترین استادان</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('register')">ثبت‌نام آنلاین</button>
+      <button class="btn-outline" onclick="showPage('grades')">مشاهده مقاطع</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">۱۸+</div><div class="stat-label">سال سابقه آموزشی</div></div>
+      <div class="stat-item"><div class="stat-num">۱۲۰۰</div><div class="stat-label">دانش‌آموز فعال</div></div>
+      <div class="stat-item"><div class="stat-num">۸۵</div><div class="stat-label">معلم متخصص</div></div>
+      <div class="stat-item"><div class="stat-num">۹۷٪</div><div class="stat-label">قبولی در کنکور</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <h3>چرا بحرالعلوم؟</h3>
+      <p>ما به هر دانش‌آموز به‌عنوان یک استعداد منحصربه‌فرد نگاه می‌کنیم</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h4>برنامه درسی قوی</h4>
+        <p>محتوای درسی به‌روز با تمرکز ویژه بر مهارت‌های تحلیلی و آمادگی کنکور</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h4>افتخارات ملی</h4>
+        <p>دانش‌آموزان ما سالانه در المپیادهای علمی کشور مقام‌های برتر را کسب می‌کنند</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h4>مشاوره تحصیلی</h4>
+        <p>هر دانش‌آموز یک مشاور اختصاصی دارد که مسیر تحصیلی او را پایش می‌کند</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:white;padding:50px 24px;text-align:center;margin-top:40px;">
+    <h3 style="font-size:1.4rem;font-weight:800;color:var(--navy);margin-bottom:12px;">آماده ثبت‌نام هستید؟</h3>
+    <p style="color:var(--gray);margin-bottom:24px;font-size:0.95rem;">فرم پیش‌ثبت‌نام را تکمیل کنید و ما با شما تماس خواهیم گرفت</p>
+    <button class="btn-primary" onclick="showPage('register')">شروع پیش‌ثبت‌نام</button>
+  </div>
+</div>
+
+<!-- ===== ABOUT PAGE ===== -->
+<div class="page" id="page-about">
+  <div style="background:var(--navy);color:white;padding:50px 24px;text-align:center;">
+    <h2 style="font-size:1.8rem;font-weight:900;margin-bottom:10px;">درباره دبیرستان بحرالعلوم</h2>
+    <p style="opacity:0.75;max-width:500px;margin:auto;line-height:1.8;font-size:0.95rem;">بیش از یک دهه در خدمت آموزش و پرورش نسل آینده‌ساز ایران</p>
+  </div>
+  <div class="section">
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🏫</div>
+        <h4>تاریخچه</h4>
+        <p>دبیرستان بحرالعلوم در سال ۱۳۸۵ با هدف ایجاد محیطی علمی و پویا برای دانش‌آموزان مستعد تأسیس شد.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h4>رسالت</h4>
+        <p>رشد همه‌جانبه دانش‌آموزان از طریق آموزش باکیفیت، تقویت مهارت‌های زندگی و پرورش روحیه علمی.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌟</div>
+        <h4>چشم‌انداز</h4>
+        <p>تبدیل شدن به مرکز آموزشی الگو در سطح کشور با بهره‌گیری از روش‌های نوین تدریس.</p>
+      </div>
+    </div>
+    <div style="background:white;border-radius:16px;padding:32px;margin-top:28px;box-shadow:var(--shadow);">
+      <h4 style="color:var(--navy);font-size:1.1rem;margin-bottom:16px;font-weight:700;">📍 اطلاعات تماس</h4>
+      <p style="color:var(--gray);line-height:2;font-size:0.9rem;">
+        📌 آدرس: تهران، خیابان بهشتی، کوچه شهید احمدی، پلاک ۱۲<br>
+        📞 تلفن: ۰۲۱-۴۴۵۵۶۶۷۷<br>
+        📧 ایمیل: info@bahrolulum.edu.ir<br>
+        🕐 ساعت مراجعه: شنبه تا چهارشنبه ۸ الی ۱۶
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GRADES PAGE ===== -->
+<div class="page" id="page-grades">
+  <div style="background:var(--navy);color:white;padding:50px 24px;text-align:center;">
+    <h2 style="font-size:1.8rem;font-weight:900;margin-bottom:10px;">مقاطع تحصیلی</h2>
+    <p style="opacity:0.75;font-size:0.95rem;">تمام مقاطع دوره اول و دوم متوسطه</p>
+  </div>
+  <div class="section">
+    <div class="grades-grid">
+      <div class="grade-card">
+        <div class="grade-badge">دوره اول</div>
+        <h4>پایه دهم</h4>
+        <p>ورودی دبیرستان — پایه‌گذاری اساس علمی</p>
+        <div class="fields">
+          <span class="field-tag">ریاضی-فیزیک</span>
+          <span class="field-tag">تجربی</span>
+          <span class="field-tag">انسانی</span>
+        </div>
+      </div>
+      <div class="grade-card">
+        <div class="grade-badge">دوره اول</div>
+        <h4>پایه یازدهم</h4>
+        <p>تعمیق یادگیری با تمرکز بر آمادگی کنکور</p>
+        <div class="fields">
+          <span class="field-tag">ریاضی-فیزیک</span>
+          <span class="field-tag">تجربی</span>
+          <span class="field-tag">انسانی</span>
+        </div>
+      </div>
+      <div class="grade-card">
+        <div class="grade-badge">دوره دوم</div>
+        <h4>پایه دوازدهم</h4>
+        <p>آماده‌سازی نهایی برای کنکور سراسری</p>
+        <div class="fields">
+          <span class="field-tag">ریاضی-فیزیک</span>
+          <span class="field-tag">تجربی</span>
+          <span class="field-tag">انسانی</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <button class="btn-primary" onclick="showPage('register')">پیش‌ثبت‌نام در مقطع دلخواه</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER PAGE ===== -->
+<div class="page" id="page-register">
+  <div class="reg-page">
+    <div class="reg-header">
+      <h2>📋 فرم پیش‌ثبت‌نام</h2>
+      <p>لطفاً اطلاعات دانش‌آموز را با دقت تکمیل کنید</p>
+    </div>
+    <div class="reg-body">
+
+      <!-- Steps -->
+      <div class="steps">
+        <div class="step active" id="step-ind-0">
+          <div class="step-circle">۱</div>
+          <div class="step-label">اطلاعات شخصی</div>
+        </div>
+        <div class="step" id="step-ind-1">
+          <div class="step-circle">۲</div>
+          <div class="step-label">سابقه تحصیلی</div>
+        </div>
+        <div class="step" id="step-ind-2">
+          <div class="step-circle">۳</div>
+          <div class="step-label">اطلاعات والدین</div>
+        </div>
+        <div class="step" id="step-ind-3">
+          <div class="step-circle">۴</div>
+          <div class="step-label">تأیید نهایی</div>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="form-step active" id="form-step-0">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نام <span class="req">*</span></label>
+            <input type="text" id="f_firstName" placeholder="نام دانش‌آموز">
+            <span class="err-msg" id="e_firstName">لطفاً نام را وارد کنید</span>
+          </div>
+          <div class="form-group">
+            <label>نام خانوادگی <span class="req">*</span></label>
+            <input type="text" id="f_lastName" placeholder="نام خانوادگی">
+            <span class="err-msg" id="e_lastName">لطفاً نام خانوادگی را وارد کنید</span>
+          </div>
+          <div class="form-group">
+            <label>کد ملی <span class="req">*</span></label>
+            <input type="text" id="f_nationalId" placeholder="۱۰ رقم" maxlength="10">
+            <span class="err-msg" id="e_nationalId">کد ملی باید ۱۰ رقم باشد</span>
+          </div>
+          <div class="form-group">
+            <label>تاریخ تولد <span class="req">*</span></label>
+            <input type="text" id="f_birthDate" placeholder="مثال: ۱۳۸۸/۰۵/۱۲">
+            <span class="err-msg" id="e_birthDate">تاریخ تولد را وارد کنید</span>
+          </div>
+          <div class="form-group">
+            <label>جنسیت <span class="req">*</span></label>
+            <select id="f_gender">
+              <option value="">انتخاب کنید</option>
+              <option>پسر</option>
+              <option>دختر</option>
+            </select>
+            <span class="err-msg" id="e_gender">جنسیت را انتخاب کنید</span>
+          </div>
+          <div class="form-group">
+            <label>شماره تماس دانش‌آموز</label>
+            <input type="tel" id="f_studentPhone" placeholder="۰۹۱۲...">
+          </div>
+          <div class="form-group full">
+            <label>آدرس محل سکونت <span class="req">*</span></label>
+            <textarea id="f_address" placeholder="آدرس کامل..."></textarea>
+            <span class="err-msg" id="e_address">آدرس را وارد کنید</span>
+          </div>
+          <div class="form-group full">
+            <label>تصویر دانش‌آموز</label>
+            <div class="file-upload" id="photoUploadArea">
+              <input type="file" id="f_photo" accept="image/*" onchange="handlePhotoUpload(this)">
+              <div id="photoPlaceholder">
+                <div class="file-upload-icon">📷</div>
+                <p>عکس پرسنلی دانش‌آموز</p>
+                <span>JPG, PNG — حداکثر ۲MB</span>
+              </div>
+              <div class="file-preview" id="photoPreview">
+                <img id="photoImg" src="" alt="photo">
+                <p style="margin-top:8px;font-size:0.82rem;color:var(--green)">✓ تصویر انتخاب شد</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <span></span>
+          <button class="btn-next" onclick="nextStep(0)">مرحله بعد ←</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step" id="form-step-1">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>مقطع ثبت‌نام <span class="req">*</span></label>
+            <select id="f_grade">
+              <option value="">انتخاب کنید</option>
+              <option>دهم</option>
+              <option>یازدهم</option>
+              <option>دوازدهم</option>
+            </select>
+            <span class="err-msg" id="e_grade">پایه را انتخاب کنید</span>
+          </div>
+          <div class="form-group">
+            <label>رشته تحصیلی <span class="req">*</span></label>
+            <select id="f_field">
+              <option value="">انتخاب کنید</option>
+              <option>ریاضی-فیزیک</option>
+              <option>علوم تجربی</option>
+              <option>علوم انسانی</option>
+            </select>
+            <span class="err-msg" id="e_field">رشته را انتخاب کنید</span>
+          </div>
+          <div class="form-group">
+            <label>معدل آخرین سال تحصیلی <span class="req">*</span></label>
+            <input type="number" id="f_gpa" placeholder="مثال: ۱۸.۵" min="0" max="20" step="0.1">
+            <span class="err-msg" id="e_gpa">معدل معتبر وارد کنید (۰–۲۰)</span>
+          </div>
+          <div class="form-group">
+            <label>نام مدرسه قبلی <span class="req">*</span></label>
+            <input type="text" id="f_prevSchool" placeholder="نام مدرسه">
+            <span class="err-msg" id="e_prevSchool">نام مدرسه را وارد کنید</span>
+          </div>
+          <div class="form-group full">
+            <label>مدرک تحصیلی (فایل)</label>
+            <div class="file-upload">
+              <input type="file" id="f_document" accept=".pdf,image/*" onchange="handleDocUpload(this)">
+              <div class="file-upload-icon">📄</div>
+              <p id="docLabel">کارنامه یا مدرک تحصیلی</p>
+              <span>PDF یا تصویر</span>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>توضیحات تکمیلی</label>
+            <textarea id="f_notes" placeholder="هرگونه اطلاعات اضافه‌ای که فکر می‌کنید مفید است..."></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(1)">← برگشت</button>
+          <button class="btn-next" onclick="nextStep(1)">مرحله بعد ←</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step" id="form-step-2">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نام پدر <span class="req">*</span></label>
+            <input type="text" id="f_fatherName" placeholder="نام پدر">
+            <span class="err-msg" id="e_fatherName">نام پدر را وارد کنید</span>
+          </div>
+          <div class="form-group">
+            <label>شغل پدر</label>
+            <input type="text" id="f_fatherJob" placeholder="شغل">
+          </div>
+          <div class="form-group">
+            <label>شماره تماس پدر <span class="req">*</span></label>
+            <input type="tel" id="f_fatherPhone" placeholder="۰۹۱۲...">
+            <span class="err-msg" id="e_fatherPhone">شماره تماس پدر را وارد کنید</span>
+          </div>
+          <div class="form-group">
+            <label>نام مادر</label>
+            <input type="text" id="f_motherName" placeholder="نام مادر">
+          </div>
+          <div class="form-group">
+            <label>شغل مادر</label>
+            <input type="text" id="f_motherJob" placeholder="شغل">
+          </div>
+          <div class="form-group">
+            <label>شماره تماس مادر</label>
+            <input type="tel" id="f_motherPhone" placeholder="۰۹۱۲...">
+          </div>
+          <div class="form-group full">
+            <label>ایمیل خانواده (برای پیگیری)</label>
+            <input type="email" id="f_email" placeholder="example@email.com" dir="ltr">
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(2)">← برگشت</button>
+          <button class="btn-next" onclick="nextStep(2)">تأیید نهایی ←</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 - REVIEW -->
+      <div class="form-step" id="form-step-3">
+        <div class="summary-box">
+          <h4>👤 اطلاعات شخصی</h4>
+          <div class="summary-row"><span>نام کامل:</span><span id="s_name">—</span></div>
+          <div class="summary-row"><span>کد ملی:</span><span id="s_nationalId">—</span></div>
+          <div class="summary-row"><span>تاریخ تولد:</span><span id="s_birthDate">—</span></div>
+          <div class="summary-row"><span>جنسیت:</span><span id="s_gender">—</span></div>
+        </div>
+        <div class="summary-box">
+          <h4>📚 اطلاعات تحصیلی</h4>
+          <div class="summary-row"><span>پایه:</span><span id="s_grade">—</span></div>
+          <div class="summary-row"><span>رشته:</span><span id="s_field">—</span></div>
+          <div class="summary-row"><span>معدل:</span><span id="s_gpa">—</span></div>
+          <div class="summary-row"><span>مدرسه قبلی:</span><span id="s_prevSchool">—</span></div>
+        </div>
+        <div class="summary-box">
+          <h4>👪 اطلاعات والدین</h4>
+          <div class="summary-row"><span>نام پدر:</span><span id="s_fatherName">—</span></div>
+          <div class="summary-row"><span>تماس پدر:</span><span id="s_fatherPhone">—</span></div>
+          <div class="summary-row"><span>ایمیل:</span><span id="s_email">—</span></div>
+        </div>
+        <div style="background:#fef9c3;border:1px solid #fbbf24;border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:0.85rem;color:#92400e;">
+          ⚠️ لطفاً اطلاعات را بررسی کنید. پس از ثبت نهایی، کد پیگیری دریافت خواهید کرد.
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(3)">← برگشت</button>
+          <button class="btn-submit" onclick="submitForm()">✓ ثبت نهایی</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="form-step" id="form-step-success">
+        <div class="success-box">
+          <div class="success-icon">🎉</div>
+          <h3>پیش‌ثبت‌نام با موفقیت انجام شد!</h3>
+          <p>اطلاعات شما ثبت شد. کارشناسان ما ظرف ۴۸ ساعت با شما تماس خواهند گرفت.</p>
+          <div class="tracking-code">
+            <span>کد پیگیری شما:</span>
+            <strong id="trackingCode">—</strong>
+          </div>
+          <br>
+          <button class="btn-primary" onclick="newRegistration()">ثبت‌نام جدید</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN ===== -->
+<div class="page" id="page-adminLogin">
+  <div class="admin-login">
+    <div class="login-card">
+      <div style="font-size:3rem;margin-bottom:12px">🔐</div>
+      <h2>ورود به پنل مدیریت</h2>
+      <p>این بخش فقط برای مدیران مدرسه است</p>
+      <div class="login-form">
+        <div class="form-group">
+          <label>نام کاربری</label>
+          <input type="text" id="adminUser" placeholder="admin" dir="ltr">
+        </div>
+        <div class="form-group">
+          <label>رمز عبور</label>
+          <input type="password" id="adminPass" placeholder="••••••" dir="ltr">
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:8px" onclick="adminLogin()">ورود به پنل</button>
+        <p style="margin-top:14px;font-size:0.77rem;color:var(--gray);text-align:center">نام کاربری: admin | رمز: 1234</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div class="page" id="page-admin">
+  <div class="admin-page">
+    <div class="admin-header">
+      <h2>📊 پنل مدیریت پیش‌ثبت‌نام</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button onclick="exportCSV()" style="background:var(--green);color:white;border:none;padding:9px 18px;border-radius:8px;font-family:'Vazirmatn',sans-serif;font-size:0.85rem;cursor:pointer;font-weight:600">⬇ دانلود CSV</button>
+        <button onclick="showPage('home')" style="background:var(--gray-light);color:var(--navy);border:none;padding:9px 18px;border-radius:8px;font-family:'Vazirmatn',sans-serif;font-size:0.85rem;cursor:pointer">← بازگشت به سایت</button>
+      </div>
+    </div>
+
+    <!-- نوتیس تنظیم Sheet -->
+    <div id="setupNotice" style="background:#fef3c7;border:1px solid #f59e0b;border-radius:12px;padding:18px 22px;margin-bottom:22px;font-size:0.87rem;line-height:1.9;display:none">
+      <strong style="color:#92400e;font-size:0.95rem">⚙️ تنظیم اتصال به Google Sheets</strong><br>
+      <span style="color:#78350f">آدرس Apps Script هنوز تنظیم نشده. برای ارسال اطلاعات به Google Sheets:</span><br>
+      <span style="color:#92400e">۱. فایل google-apps-script.js را در Apps Script قرار دهید و Deploy کنید</span><br>
+      <span style="color:#92400e">۲. آدرس Web App را کپی کنید</span><br>
+      <span style="color:#92400e">۳. در کد سایت مقدار SHEET_URL را با آدرس جایگزین کنید</span>
+    </div>
+
+    <div class="admin-stats" id="adminStatsBox"></div>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="جستجو بر اساس نام، کد ملی..." oninput="renderTable()">
+      <select id="filterGrade" onchange="renderTable()">
+        <option value="">همه پایه‌ها</option>
+        <option>دهم</option>
+        <option>یازدهم</option>
+        <option>دوازدهم</option>
+      </select>
+      <select id="filterField" onchange="renderTable()">
+        <option value="">همه رشته‌ها</option>
+        <option>ریاضی-فیزیک</option>
+        <option>علوم تجربی</option>
+        <option>علوم انسانی</option>
+      </select>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>کد پیگیری</th>
+            <th>نام کامل</th>
+            <th>کد ملی</th>
+            <th>پایه</th>
+            <th>رشته</th>
+            <th>معدل</th>
+            <th>تماس پدر</th>
+            <th>تاریخ ثبت</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState" style="display:none;text-align:center;padding:50px;color:var(--gray)">
+      <div style="font-size:3rem;margin-bottom:12px">📭</div>
+      <p>هیچ ثبت‌نامی یافت نشد</p>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>اطلاعات دانش‌آموز</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<footer>
+  <p>© ۱۴۰۴ دبیرستان بحرالعلوم — تمام حقوق محفوظ است | <a onclick="showPage('adminLogin')" style="cursor:pointer">پنل مدیریت</a></p>
+</footer>
+
+<script>
+// ===== STATE =====
+let currentStep = 0;
+let photoDataURL = '';
+let docFileName = '';
+const STORAGE_KEY = 'bahrolulum_registrations';
+
+function getRegistrations() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  } catch { return []; }
+}
+function saveRegistrations(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// ===== NAVIGATION =====
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0,0);
+  if (name === 'admin') {
+    renderAdminStats();
+    renderTable();
+  }
+}
+
+// ===== PHOTO UPLOAD =====
+function handlePhotoUpload(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    photoDataURL = e.target.result;
+    document.getElementById('photoPlaceholder').style.display = 'none';
+    document.getElementById('photoPreview').style.display = 'block';
+    document.getElementById('photoImg').src = photoDataURL;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function handleDocUpload(input) {
+  if (!input.files || !input.files[0]) return;
+  docFileName = input.files[0].name;
+  document.getElementById('docLabel').textContent = '✓ ' + docFileName;
+  document.getElementById('docLabel').style.color = 'var(--green)';
+}
+
+// ===== STEP VALIDATION =====
+function validateStep(step) {
+  let ok = true;
+  const check = (id, errId, condition) => {
+    const el = document.getElementById(id);
+    const err = document.getElementById(errId);
+    const val = el ? el.value.trim() : '';
+    const pass = condition ? condition(val) : val.length > 0;
+    if (!pass) {
+      el && el.classList.add('error');
+      err && err.classList.add('show');
+      ok = false;
+    } else {
+      el && el.classList.remove('error');
+      err && err.classList.remove('show');
+    }
+  };
+  if (step === 0) {
+    check('f_firstName', 'e_firstName');
+    check('f_lastName', 'e_lastName');
+    check('f_nationalId', 'e_nationalId', v => /^\d{10}$/.test(v));
+    check('f_birthDate', 'e_birthDate');
+    check('f_gender', 'e_gender');
+    check('f_address', 'e_address');
+  }
+  if (step === 1) {
+    check('f_grade', 'e_grade');
+    check('f_field', 'e_field');
+    check('f_gpa', 'e_gpa', v => { const n = parseFloat(v); return !isNaN(n) && n >= 0 && n <= 20; });
+    check('f_prevSchool', 'e_prevSchool');
+  }
+  if (step === 2) {
+    check('f_fatherName', 'e_fatherName');
+    check('f_fatherPhone', 'e_fatherPhone', v => v.length >= 10);
+  }
+  return ok;
+}
+
+function nextStep(current) {
+  if (!validateStep(current)) { showToast('لطفاً فیلدهای اجباری را تکمیل کنید', 'error'); return; }
+  if (current === 2) fillSummary();
+  setStep(current + 1);
+}
+function prevStep(current) { setStep(current - 1); }
+
+function setStep(n) {
+  document.getElementById('form-step-' + currentStep).classList.remove('active');
+  currentStep = n;
+  document.getElementById('form-step-' + currentStep).classList.add('active');
+  // Update step indicators
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('step-ind-' + i);
+    el.classList.remove('active', 'done');
+    if (i < n) el.classList.add('done');
+    else if (i === n) el.classList.add('active');
+  }
+  window.scrollTo(0, 200);
+}
+
+function fillSummary() {
+  const g = id => document.getElementById(id).value;
+  document.getElementById('s_name').textContent = g('f_firstName') + ' ' + g('f_lastName');
+  document.getElementById('s_nationalId').textContent = g('f_nationalId');
+  document.getElementById('s_birthDate').textContent = g('f_birthDate');
+  document.getElementById('s_gender').textContent = g('f_gender');
+  document.getElementById('s_grade').textContent = 'پایه ' + g('f_grade');
+  document.getElementById('s_field').textContent = g('f_field');
+  document.getElementById('s_gpa').textContent = g('f_gpa');
+  document.getElementById('s_prevSchool').textContent = g('f_prevSchool');
+  document.getElementById('s_fatherName').textContent = g('f_fatherName');
+  document.getElementById('s_fatherPhone').textContent = g('f_fatherPhone');
+  document.getElementById('s_email').textContent = g('f_email') || '—';
+}
+
+// ===== GOOGLE SHEETS URL =====
+// پس از Deploy کردن Apps Script، آدرس را اینجا قرار دهید:
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxuEuGv9ThfN-ENCMaHCcLPo5jf_mXgwmI25uKnYd-WtBCxUjlc_mZhca0PoMoJRO2i/execv';
+
+// ===== SUBMIT =====
+async function submitForm() {
+  const g = id => document.getElementById(id).value.trim();
+  const code = 'BH' + Date.now().toString().slice(-6);
+  const record = {
+    id: Date.now(),
+    trackingCode: code,
+    registeredAt: new Date().toLocaleDateString('fa-IR'),
+    firstName: g('f_firstName'),
+    lastName: g('f_lastName'),
+    nationalId: g('f_nationalId'),
+    birthDate: g('f_birthDate'),
+    gender: g('f_gender'),
+    studentPhone: g('f_studentPhone'),
+    address: g('f_address'),
+    grade: g('f_grade'),
+    field: g('f_field'),
+    gpa: g('f_gpa'),
+    prevSchool: g('f_prevSchool'),
+    notes: g('f_notes'),
+    docFile: docFileName,
+    fatherName: g('f_fatherName'),
+    fatherJob: g('f_fatherJob'),
+    fatherPhone: g('f_fatherPhone'),
+    motherName: g('f_motherName'),
+    motherJob: g('f_motherJob'),
+    motherPhone: g('f_motherPhone'),
+    email: g('f_email'),
+    photo: '',  // عکس به Sheet ارسال نمی‌شود
+  };
+
+  // نمایش حالت در حال ارسال
+  const submitBtn = document.querySelector('.btn-submit');
+  submitBtn.textContent = '⏳ در حال ارسال...';
+  submitBtn.disabled = true;
+
+  // ذخیره محلی (پشتیبان)
+  const all = getRegistrations();
+  record.photo = photoDataURL;
+  all.push(record);
+  saveRegistrations(all);
+
+  // ارسال به Google Sheets
+  if (SHEET_URL && SHEET_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...record, photo: '' })
+      });
+    } catch(err) {
+      console.warn('Google Sheets error:', err);
+      // حتی اگر ارسال به Sheet ناموفق بود، ثبت‌نام ادامه می‌یابد
+    }
+  }
+
+  submitBtn.textContent = '✓ ثبت نهایی';
+  submitBtn.disabled = false;
+
+  document.getElementById('trackingCode').textContent = code;
+  document.getElementById('form-step-3').classList.remove('active');
+  document.getElementById('form-step-success').classList.add('active');
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('step-ind-' + i);
+    el.classList.remove('active');
+    el.classList.add('done');
+  }
+  showToast('ثبت‌نام با موفقیت انجام شد!', 'success');
+}
+
+function newRegistration() {
+  // Reset form
+  document.querySelectorAll('input, select, textarea').forEach(el => { if (el.id !== 'adminUser' && el.id !== 'adminPass') el.value = ''; });
+  photoDataURL = ''; docFileName = '';
+  document.getElementById('photoPlaceholder').style.display = 'block';
+  document.getElementById('photoPreview').style.display = 'none';
+  document.getElementById('docLabel').textContent = 'کارنامه یا مدرک تحصیلی';
+  document.getElementById('docLabel').style.color = '';
+
+  // Reset steps UI
+  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('form-step-0').classList.add('active');
+  currentStep = 0;
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('step-ind-' + i);
+    el.classList.remove('active', 'done');
+    if (i === 0) el.classList.add('active');
+  }
+}
+
+// ===== ADMIN =====
+function adminLogin() {
+  const u = document.getElementById('adminUser').value;
+  const p = document.getElementById('adminPass').value;
+  if (u === 'admin' && p === '1234') {
+    showPage('admin');
+  } else {
+    showToast('نام کاربری یا رمز عبور اشتباه است', 'error');
+  }
+}
+
+function renderAdminStats() {
+  // نمایش نوتیس اگر URL تنظیم نشده
+  const notice = document.getElementById('setupNotice');
+  if (notice) {
+    notice.style.display = (SHEET_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') ? 'block' : 'none';
+  }
+  const all = getRegistrations();
+  const byGrade = (g) => all.filter(r => r.grade === g).length;
+  document.getElementById('adminStatsBox').innerHTML = `
+    <div class="admin-stat"><div class="num">${all.length}</div><div class="lbl">کل ثبت‌نام‌ها</div></div>
+    <div class="admin-stat"><div class="num">${byGrade('دهم')}</div><div class="lbl">پایه دهم</div></div>
+    <div class="admin-stat"><div class="num">${byGrade('یازدهم')}</div><div class="lbl">پایه یازدهم</div></div>
+    <div class="admin-stat"><div class="num">${byGrade('دوازدهم')}</div><div class="lbl">پایه دوازدهم</div></div>
+  `;
+}
+
+function renderTable() {
+  const all = getRegistrations();
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const filterG = document.getElementById('filterGrade').value;
+  const filterF = document.getElementById('filterField').value;
+
+  let filtered = all.filter(r => {
+    const name = (r.firstName + ' ' + r.lastName).toLowerCase();
+    const matchSearch = !search || name.includes(search) || (r.nationalId || '').includes(search) || (r.trackingCode || '').toLowerCase().includes(search);
+    const matchGrade = !filterG || r.grade === filterG;
+    const matchField = !filterF || r.field === filterF;
+    return matchSearch && matchGrade && matchField;
+  });
+
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  const gradeColor = { 'دهم': 'badge-blue', 'یازدهم': 'badge-yellow', 'دوازدهم': 'badge-green' };
+
+  tbody.innerHTML = filtered.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><code style="font-size:0.78rem;background:var(--cream);padding:2px 6px;border-radius:4px">${r.trackingCode}</code></td>
+      <td><strong>${r.firstName} ${r.lastName}</strong></td>
+      <td dir="ltr">${r.nationalId}</td>
+      <td><span class="badge ${gradeColor[r.grade] || 'badge-blue'}">پایه ${r.grade}</span></td>
+      <td>${r.field}</td>
+      <td>${r.gpa}</td>
+      <td dir="ltr">${r.fatherPhone}</td>
+      <td>${r.registeredAt}</td>
+      <td>
+        <button class="btn-del" onclick="deleteRecord(${r.id})">حذف</button>
+        <button class="btn-view" onclick="viewRecord(${r.id})">مشاهده</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function viewRecord(id) {
+  const all = getRegistrations();
+  const r = all.find(x => x.id === id);
+  if (!r) return;
+
+  const photoHtml = r.photo
+    ? `<div class="modal-photo"><img src="${r.photo}" alt="photo"></div>`
+    : `<div class="modal-photo"><div class="no-photo">👤</div></div>`;
+
+  document.getElementById('modalContent').innerHTML = `
+    ${photoHtml}
+    <h4 style="text-align:center;color:var(--navy);margin-bottom:16px;font-size:1.05rem">${r.firstName} ${r.lastName}</h4>
+    <div class="detail-row"><span class="key">کد پیگیری</span><span class="val">${r.trackingCode}</span></div>
+    <div class="detail-row"><span class="key">کد ملی</span><span class="val">${r.nationalId}</span></div>
+    <div class="detail-row"><span class="key">تاریخ تولد</span><span class="val">${r.birthDate}</span></div>
+    <div class="detail-row"><span class="key">جنسیت</span><span class="val">${r.gender}</span></div>
+    <div class="detail-row"><span class="key">پایه</span><span class="val">پایه ${r.grade}</span></div>
+    <div class="detail-row"><span class="key">رشته</span><span class="val">${r.field}</span></div>
+    <div class="detail-row"><span class="key">معدل</span><span class="val">${r.gpa}</span></div>
+    <div class="detail-row"><span class="key">مدرسه قبلی</span><span class="val">${r.prevSchool}</span></div>
+    <div class="detail-row"><span class="key">نام پدر</span><span class="val">${r.fatherName}</span></div>
+    <div class="detail-row"><span class="key">شغل پدر</span><span class="val">${r.fatherJob || '—'}</span></div>
+    <div class="detail-row"><span class="key">تماس پدر</span><span class="val">${r.fatherPhone}</span></div>
+    <div class="detail-row"><span class="key">نام مادر</span><span class="val">${r.motherName || '—'}</span></div>
+    <div class="detail-row"><span class="key">تماس مادر</span><span class="val">${r.motherPhone || '—'}</span></div>
+    <div class="detail-row"><span class="key">ایمیل</span><span class="val">${r.email || '—'}</span></div>
+    <div class="detail-row"><span class="key">آدرس</span><span class="val" style="max-width:220px;text-align:left">${r.address}</span></div>
+    <div class="detail-row"><span class="key">مدرک آپلود شده</span><span class="val">${r.docFile || '—'}</span></div>
+    <div class="detail-row"><span class="key">یادداشت</span><span class="val">${r.notes || '—'}</span></div>
+    <div class="detail-row"><span class="key">تاریخ ثبت</span><span class="val">${r.registeredAt}</span></div>
+  `;
+  document.getElementById('detailModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('detailModal').classList.remove('open');
+}
+
+function deleteRecord(id) {
+  if (!confirm('آیا از حذف این رکورد مطمئن هستید؟')) return;
+  const all = getRegistrations().filter(r => r.id !== id);
+  saveRegistrations(all);
+  renderAdminStats();
+  renderTable();
+  showToast('رکورد حذف شد', 'error');
+}
+
+function exportCSV() {
+  const all = getRegistrations();
+  if (all.length === 0) { showToast('داده‌ای برای دانلود وجود ندارد', 'error'); return; }
+  const headers = ['کد پیگیری','نام','نام خانوادگی','کد ملی','تاریخ تولد','جنسیت','پایه','رشته','معدل','مدرسه قبلی','نام پدر','شغل پدر','تماس پدر','نام مادر','تماس مادر','ایمیل','آدرس','تاریخ ثبت'];
+  const rows = all.map(r => [
+    r.trackingCode, r.firstName, r.lastName, r.nationalId, r.birthDate, r.gender,
+    r.grade, r.field, r.gpa, r.prevSchool, r.fatherName, r.fatherJob, r.fatherPhone,
+    r.motherName, r.motherPhone, r.email, r.address, r.registeredAt
+  ].map(v => '"' + (v || '') + '"').join(','));
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bahrolulum-registrations.csv';
+  a.click();
+  showToast('فایل CSV دانلود شد ✓', 'success');
+}
+
+// ===== TOAST =====
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type;
+  setTimeout(() => t.classList.add('show'), 50);
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Close modal on overlay click
+document.getElementById('detailModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
